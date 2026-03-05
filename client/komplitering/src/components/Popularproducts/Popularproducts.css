@@ -1,0 +1,66 @@
+.popular-products-grid {
+  display: grid;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  position: relative;
+}
+
+.product-img {
+  position: relative;
+  width: 100%;
+}
+
+.product-img img {
+  width: 100%;
+  display: block;
+}
+
+.product-heart {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-items: flex-start;
+
+}
+
+.produckt-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.produckt-brand p{
+  margin-top: 0;
+  font-size: 0.875rem;
+}
+
+.product-price {
+  display: flex;
+  margin-left: auto;
+  margin-top: 1rem;
+
+}
+
+@media (min-width: 640px) {
+  .popular-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .popular-products-grid {
+    grid-template-columns: repeat(4, 1fr);
+
+  }
+}

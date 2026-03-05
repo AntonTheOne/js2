@@ -1,0 +1,41 @@
+.hero {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-content {
+  margin-top: 1rem;
+  display: flex;
+  padding: 1rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 2px solid black;
+  width: 100%;
+}
+
+.logo {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+
+  .hero-content {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .hero-info {
+    order: 1;
+    text-align: center;
+    flex: 1;
+  }
+
+  .hero-content .logo {
+    order: 2;
+    flex: 1;
+  }
+  
+
+}

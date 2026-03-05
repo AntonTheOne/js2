@@ -1,0 +1,110 @@
+/* Mobile-first (<640px) */
+header {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.75rem ;
+}
+
+
+header .logo {
+  min-width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+
+header .search-and-icons {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+header .search {
+  width: 75vw;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  height: 1.5rem;
+}
+
+
+header .icons {
+  display: flex;
+  flex: 0 0 5%;
+  justify-content: space-evenly;
+  margin-right: 0; 
+  gap: 1rem;
+}
+
+header .icons img {
+  width: 2.5rem;
+
+}
+
+
+header nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+header nav a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: normal;
+}
+
+/* Tablet (640px - 1024px)*/
+
+@media (min-width: 640px) {
+
+  header .logo-and-search {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  header .logo {
+    min-width: 15rem;
+    height: 100px;
+  }
+
+  header .search-and-icons {
+    flex: 1;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  header .search {
+    width: 95%;
+  }
+
+  header .search-container {
+    flex: 1;
+  }
+
+  header .icons {
+    padding-right: 0;
+  }
+
+  header nav {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+}
+
+/* Desktop (>1024px) */
+
+@media (min-width: 1024px) {
+  
+  header .search{
+    max-width: 40rem;
+  }
+}
