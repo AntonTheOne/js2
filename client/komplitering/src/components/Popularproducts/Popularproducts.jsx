@@ -1,5 +1,6 @@
 import "./Popularproducts.css";
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 
 
@@ -15,7 +16,7 @@ useEffect(() => {
     setMaxProducts(e.matches ? 8 : 4);
   };
 
-  handleChange(mediaQuery); // kör direkt vid laddning
+  handleChange(mediaQuery);
   mediaQuery.addEventListener("change", handleChange);
 
   return () => mediaQuery.removeEventListener("change", handleChange);
@@ -29,8 +30,9 @@ useEffect(() => {
       <div className="popular-products-grid">
 
         {products.slice(0, maxProducts).map(product => (
+        <Link to={`/popularProducts/${product.id}`}>
           <div className="product-card" key={product.id}>
-            
+          
             <div className="product-img">
               <img src={product.img} alt={product.title} />
               <span className="product-heart">❤️</span>
@@ -48,6 +50,8 @@ useEffect(() => {
             </div>
 
           </div>
+        </Link>
+
         ))}
 
       </div>

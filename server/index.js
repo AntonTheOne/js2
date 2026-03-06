@@ -34,6 +34,15 @@ app.get("/api/productsData", (req, res) => {
 
 });
 
+app.get("/api/productsData/:id", (req, res) => {
+  const { id } = req.params;
+  const select = dbProducts.prepare("SELECT id, img, title, brand, price, slug, description FROM products WHERE id = ?");
+  const product = select.get(id);
+
+    res.json(product);
+
+});
+
 app.get("/api/spots", (req, res) => {
   
   const select = dbSpots.prepare("SELECT id, title, image_url FROM spots");
