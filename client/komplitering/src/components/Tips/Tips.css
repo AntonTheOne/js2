@@ -7,6 +7,8 @@
 
   .tips{
     display: block;
+    justify-content: center;
+
   }
 
 .tips h1 {

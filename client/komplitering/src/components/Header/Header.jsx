@@ -1,8 +1,26 @@
 import "./Header.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+
+
 
 function Header() {
+
+  
+  const [query, setQuery] = useState("");
+   const navigate = useNavigate();
+
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      navigate(`/search?q=${query}`);
+    }
+  };
+
+
   return (
+    
+    <>
     <header>
       <div className="logo-and-search">
         <Link to="/">
@@ -16,7 +34,14 @@ function Header() {
 
         <div className="search-and-icons">
           <div className="search-container">
-            <input type="text" placeholder="Sök..." className="search" />
+            <input
+              type="text"
+              placeholder="Sök..."
+              className="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
           </div>
 
           <div className="icons">
@@ -45,6 +70,8 @@ function Header() {
         <Link to="/">Kampanjer</Link>
       </nav>
     </header>
+    </>
+    
   );
 }
 

@@ -43,6 +43,24 @@ app.get("/api/productsData/:id", (req, res) => {
 
 });
 
+app.get("/api/search", (req, res) => {
+  let q = req.query.q || "";
+  q = q.toLowerCase().replace(/[^a-z0-9]/g, ""); // tar bort mellanslag, bindestreck osv
+
+  const select = dbProducts.prepare(`
+    SELECT id, img, title, brand, price, slug
+    FROM products
+  `);
+
+  const productsData = select.all().filter(product => {
+    const title = product.title.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const brand = product.brand.toLowerCase().replace(/[^a-z0-9]/g, "");
+    return title.includes(q) || brand.includes(q);
+  });
+
+  res.json(productsData);
+});
+
 app.get("/api/spots", (req, res) => {
   
   const select = dbSpots.prepare("SELECT id, title, image_url FROM spots");
