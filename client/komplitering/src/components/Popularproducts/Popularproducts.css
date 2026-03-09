@@ -24,11 +24,12 @@ a{
   display: block;
 }
 
-.product-heart {
+.product-img svg {
   position: absolute;
   bottom: 1rem;
   right: 1rem;
-  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 .product-info {

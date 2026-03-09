@@ -10,6 +10,10 @@ import Spots from "../../components/Spots/spots";
 
 function Home() {
 
+      useEffect(() => {
+    document.title = "Freaky Fashion";
+  }, []);
+
   const [heroData, setHeroData] = useState(null);
 
   useEffect(() => {
@@ -38,10 +42,14 @@ function Home() {
   }, []);
   
 
+
+
   if (!heroData) return <p>Laddar...</p>; // fallback medan data hämtas
 
   return (
     <>
+
+
       <Header />
 
       <main>  

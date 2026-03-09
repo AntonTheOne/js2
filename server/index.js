@@ -7,6 +7,9 @@ const dbhero = new Database("./db/hero.db", { verbose: console.log });
 const dbProducts = new Database("./db/producter.db", { verbose: console.log });
 const dbSpots = new Database("./db/spots.db", { verbose: console.log });
 
+
+app.use(express.json());
+
 app.use(cors({
   origin: ["http://localhost:3000"]
 }));
@@ -34,13 +37,15 @@ app.get("/api/productsData", (req, res) => {
 
 });
 
-app.get("/api/productsData/:id", (req, res) => {
-  const { id } = req.params;
-  const select = dbProducts.prepare("SELECT id, img, title, brand, price, slug, description FROM products WHERE id = ?");
-  const product = select.get(id);
+app.get("/api/productsData/:slug", (req, res) => {
+  const { slug } = req.params;
+  const select = dbProducts.prepare(
+    "SELECT id, img, title, brand, price, slug, description FROM products WHERE slug = ?"
+  );
+  const product = select.get(slug);
 
-    res.json(product);
 
+  res.json(product);
 });
 
 app.get("/api/search", (req, res) => {
@@ -69,6 +74,40 @@ app.get("/api/spots", (req, res) => {
 
   res.json(spotsData);
 
+
+});
+
+app.post("/api/productsData", (req, res) => {
+
+  const { title, description, img, brand, sku, price } = req.body;
+
+  const slug = title
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^\w-]+/g, "");
+
+  const sql = `
+  INSERT INTO products (title, description, img, brand, sku, price, slug)
+  VALUES (?, ?, ?, ?, ?, ?, ?)
+  `;
+
+  try {
+
+    const stmt = dbProducts.prepare(sql);
+
+    const result = stmt.run(title, description, img, brand, sku, price, slug);
+
+    res.json({
+      message: "Produkt skapad",
+      id: result.lastInsertRowid
+    });
+
+  } catch (err) {
+
+    console.log(err);
+    res.status(500).json(err);
+
+  }
 
 });
 

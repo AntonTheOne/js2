@@ -11,10 +11,10 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route index element={<Home />} />
-          <Route path="/popularProducts/:id" element={<ProductDetails />} />
+          <Route path="/popularProducts/:slug" element={<ProductDetails />} />
           <Route path="/search" element={<Search />} />
-          <Route path="/admin/pruducts" element={<Pruducts />} />
-          <Route path="/admin/pruducts/new" element={<NewProducts />} />
+          <Route path="/admin/products" element={<Pruducts />} />
+          <Route path="/admin/products/new" element={<NewProducts />} />
         </Routes>
       </BrowserRouter>
     </>

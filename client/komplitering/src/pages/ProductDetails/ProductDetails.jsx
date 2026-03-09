@@ -5,43 +5,41 @@ import Footer from "../../components/Footer/Footer";
 import Details from "../../components/Details/Details";
 import Tips from "../../components/Tips/Tips";
 
-
 function ProductDetails() {
-  const params = useParams();
+  const { slug, id } = useParams(); // bara ett anrop
+
   const [product, setProduct] = useState(null);
   const [popularProducts, setPopularProducts] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:8000/api/productsData/${params.id}`)
-      .then(res => {
-        return res.json();
-      })
+    if (!slug) return; // skyddar mot undefined
+    fetch(`http://localhost:8000/api/productsData/${slug}`)
+      .then(res => res.json())
       .then(data => setProduct(data))
-  }, [params.id]);
+      .catch(err => console.error("Fetch error:", err));
+  }, [slug]);
 
   useEffect(() => {
     fetch("http://localhost:8000/api/productsData")
       .then(res => res.json())
       .then(data => {
-        const filtered = data.filter(p => p.id !== Number(params.id));
-        const top3 = filtered.slice(0, 3);
-        setPopularProducts(top3);
-      });
-  }, [params.id]);
+        if (!slug) return;
+        const filtered = data.filter(p => p.slug !== slug); // filtrera bort samma
+        setPopularProducts(filtered.slice(0, 3));
+      })
+      .catch(err => console.error("Fetch error:", err));
+  }, [slug]);
+
+  // Rendera inte Details förrän product finns
+  if (!product) return <p>Loading...</p>;
 
   return (
     <>
-
       <Header />
-
       <Details product={product} />
-
-      <Tips popularProducts={popularProducts}/>
-
+      <Tips popularProducts={popularProducts} />
       <Footer />
     </>
-
-
   );
 }
 

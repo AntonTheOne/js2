@@ -19,6 +19,14 @@
   display: block;
 }
 
+.product-info-img svg {
+    position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 2rem;
+  height: 2rem;
+}
+
 .product-info-heart {
   position: absolute;
   bottom: 1rem;

@@ -39,8 +39,9 @@ header .icons {
   gap: 1rem;
 }
 
-header .icons img {
-  width: 2.5rem;
+header .icons svg {
+  width: 2rem;
+  height: 2rem;
 
 }
 

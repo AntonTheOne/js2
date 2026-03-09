@@ -5,11 +5,13 @@ import "./Footer.css";
 function Footer() {
   return (
     <>
+      
+
       <footer>
         <div className="footer-container">
           {footerItems.map((item, index) => (
             <div key={index} className="footer-icon-holder">
-              <img src={item.icon} className="footer-icon" alt={item.text} />
+              <span className="footer-icon">{item.icon}</span>
               <span className="footer-text">{item.text}</span>
             </div>
           ))}

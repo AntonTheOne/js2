@@ -1,9 +1,13 @@
 import "./Admin.css";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 
 function Pruducts() {
+
+      useEffect(() => {
+    document.title = "Administartion";
+  }, []);
 
   const params = useParams();
 
@@ -23,7 +27,7 @@ function Pruducts() {
       <section className="admin-page">
         <div className="admin-header">
           <header>
-            <h1>Administration</h1>
+           <Link to="/admin/products"><h1>Administration</h1> </Link> 
           </header>
         </div>
         <div className="admin-main">
@@ -33,8 +37,8 @@ function Pruducts() {
           <div className="admin-info">
             <div className="admin-lin">
               <h1>Produkter</h1>
-              <button>Ny produkt</button>
-            </div>
+              <Link to="/admin/products/new"><button>Ny produkt</button></Link>
+            </div> 
 
 
             <table>

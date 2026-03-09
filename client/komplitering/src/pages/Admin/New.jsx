@@ -1,5 +1,8 @@
 import "./Admin.css";
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
+
 
 function NewProducts() {
 
@@ -10,27 +13,42 @@ function NewProducts() {
   const [sku, setSku] = useState("");
   const [price, setPrice] = useState("");
 
-  function handleSubmit(e) {
-    e.preventDefault();
+    const navigate = useNavigate();
 
-    const newProduct = {
-      title,
-      description,
-      img,
-      brand,
-      sku,
-      price
-    };
+function handleSubmit(e) {
+  e.preventDefault();
 
-    console.log(newProduct);
-  }
 
+  const newProduct = {
+    title,
+    description,
+    img,
+    brand,
+    sku,
+    price
+  };
+
+  fetch("http://localhost:8000/api/productsData", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(newProduct)
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Produkt sparad:", data);
+    // Navigera tillbaka till sidan med produkterna
+    navigate("/admin/products");
+  })
+  .catch(err => console.error(err));
+}
   return (
     <>
       <section className="admin-page">
         <div className="admin-header">
           <header>
-            <h1>Administration</h1>
+            <Link to="/admin/products"><h1>Administartion</h1></Link>
           </header>
         </div>
 

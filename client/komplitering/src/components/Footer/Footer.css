@@ -12,11 +12,11 @@ footer .footer-container {
   gap: 1rem;
 }
 
-.footer-icon-holder img.footer-icon {
-  width: 4rem;
-  height: 4rem;
-  object-fit: cover;
+.footer-icon {
+  width: 3rem;
+  height: 3rem;
 }
+
 
 .footer-text {
   font-size: 1.5rem;
